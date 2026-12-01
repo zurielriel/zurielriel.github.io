@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Episode</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 60px auto; padding: 0 16px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .row { display: flex; gap: 8px; }
+  input { flex: 1; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
+  button { padding: 10px 18px; font-size: 16px; border: 0; border-radius: 6px; background: #337AB7; color: #fff; cursor: pointer; }
+  button:hover { background: #1d4ed8; }
+  #preview { margin-top: 10px; color: #666; font-size: 13px; word-break: break-all; }
+</style>
+</head>
+<body>
+  <label for="value">Episode ID</label>
+  <div class="row">
+    <input id="value" placeholder="e.g. ep_1234567890abcdef" autofocus>
+    <button id="open">Open</button>
+  </div>
+  <div id="preview"></div>
+
+<script>
+  const BASE_URL = "https://pulse.xdof.ai/annotation/lookup/episodes/ego-annotation-gui/";
+
+  const input = document.getElementById("value");
+  const preview = document.getElementById("preview");
+
+  function buildLink() {
+    const v = input.value.trim();
+    return v ? BASE_URL + encodeURIComponent(v) : "";
+  }
+
+  function openLink() {
+    const link = buildLink();
+    if (!link) { input.focus(); return; }
+    window.open(link, "_blank");
+  }
+
+  document.getElementById("open").addEventListener("click", openLink);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") openLink(); });
+  input.addEventListener("input", () => { preview.textContent = buildLink(); });
+</script>
+</body>
+</html>
